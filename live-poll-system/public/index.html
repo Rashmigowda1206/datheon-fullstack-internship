@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="PulsePoll — Real-time live polling application with instant Server-Sent Events (SSE) updates and one-vote-per-browser cookie protection." />
+  <title>PulsePoll — Live Poll with Instant Results</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="ambient ambient-violet" aria-hidden="true"></div>
+  <div class="ambient ambient-cyan" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <path d="M5 17v-5"></path>
+            <path d="M12 17V7"></path>
+            <path d="M19 17v-8"></path>
+          </svg>
+        </span>
+        <div>
+          <strong>PulsePoll</strong>
+          <span>Real-Time SSE Dashboard</span>
+        </div>
+      </div>
+
+      <div class="header-badges">
+        <div class="viewer-pill" title="Active browser streams connected to /events">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+            <circle cx="9" cy="7" r="4"></circle>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+          </svg>
+          <span><strong id="viewer-count">1</strong> live</span>
+        </div>
+
+        <div class="conn-badge connecting" id="conn-badge" role="status" aria-live="polite">
+          <span class="conn-dot" aria-hidden="true"></span>
+          <span id="conn-text">Reconnecting...</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-layout">
+    <!-- Poll Hero / Stats Strip -->
+    <section class="poll-hero">
+      <div class="hero-copy">
+        <span class="eyebrow">Live Poll &middot; Server-Sent Events (SSE)</span>
+        <h1 id="poll-question">Loading live poll…</h1>
+        <p id="poll-subtitle" class="hero-sub">Connecting to the live event stream to synchronize the latest results.</p>
+      </div>
+
+      <div class="stats-strip" aria-label="Live poll metrics">
+        <div class="metric-card">
+          <span class="metric-label">Total Votes</span>
+          <strong class="metric-value" id="total-votes">0</strong>
+        </div>
+        <div class="metric-card">
+          <span class="metric-label">Stream Version</span>
+          <strong class="metric-value mono" id="stream-version">v1</strong>
+        </div>
+        <div class="metric-card">
+          <span class="metric-label">Your Status</span>
+          <strong class="metric-value status-val" id="vote-status-label">Ready</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main 2-column dashboard -->
+    <div class="dashboard-grid">
+      <!-- Left: Voting Panel -->
+      <section class="panel" aria-labelledby="vote-panel-title">
+        <div class="panel-head">
+          <div>
+            <span class="panel-kicker">Cast Your Vote</span>
+            <h2 id="vote-panel-title">Select one option</h2>
+          </div>
+          <span class="security-chip" title="Enforced on the server using an HttpOnly browser cookie">1 Vote / Browser</span>
+        </div>
+
+        <form id="vote-form" novalidate>
+          <fieldset id="options-fieldset" class="options-fieldset">
+            <legend class="sr-only">Poll voting options</legend>
+            <div id="vote-options" class="vote-options">
+              <!-- Populated by JS -->
+            </div>
+          </fieldset>
+
+          <p class="inline-feedback" id="vote-feedback" role="alert" hidden></p>
+
+          <button type="submit" class="btn btn-primary btn-block" id="submit-vote-btn" disabled>
+            <span id="submit-vote-text">Submit Vote</span>
+          </button>
+        </form>
+
+        <div class="voted-banner" id="voted-banner" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+          <div>
+            <strong>Vote recorded</strong>
+            <p id="voted-banner-text">Your vote has been counted and broadcast to all connected browsers.</p>
+          </div>
+        </div>
+
+        <p class="storage-note">
+          <strong>In-memory demo storage:</strong> Per the DATHEON Week 3 specification, poll counts and browser voter cookies are held in server memory and reset whenever the server restarts.
+        </p>
+      </section>
+
+      <!-- Right: Live Results Panel -->
+      <section class="panel" aria-labelledby="results-panel-title">
+        <div class="panel-head">
+          <div>
+            <span class="panel-kicker">Instant Broadcast</span>
+            <h2 id="results-panel-title">Live Results</h2>
+          </div>
+          <span class="lead-summary" id="lead-summary">Waiting for first vote</span>
+        </div>
+
+        <div id="results-list" class="results-list" aria-live="polite">
+          <!-- Populated by JS -->
+        </div>
+
+        <div class="activity-box">
+          <div class="activity-head">
+            <span>Live Stream Activity</span>
+            <span class="mono" id="last-sync-time">—</span>
+          </div>
+          <ul id="activity-log" class="activity-log">
+            <li class="activity-empty">Connected stream events will appear here in real time.</li>
+          </ul>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>PulsePoll &middot; DATHEON Full-Stack Internship — Week 3 (Task 7: SSE Real-Time Poll)</p>
+      <div class="footer-endpoints">
+        <code>GET /api/poll</code>
+        <code>POST /api/vote</code>
+        <code>GET /events</code>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

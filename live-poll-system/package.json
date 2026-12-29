@@ -1,0 +1,26 @@
+{
+  "name": "live-poll-system",
+  "version": "1.0.0",
+  "description": "DATHEON Full-Stack Internship Week 3 — Real-time Live Poll with Server-Sent Events (SSE), server-side one-vote-per-browser cookie protection, and automatic reconnection.",
+  "main": "server/server.js",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "start": "node server/server.js",
+    "dev": "node --watch server/server.js",
+    "test": "node --test tests/poll.test.js"
+  },
+  "keywords": [
+    "sse",
+    "server-sent-events",
+    "express",
+    "real-time",
+    "polling"
+  ],
+  "author": "Rashmi Gowda",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^5.1.0"
+  }
+}
