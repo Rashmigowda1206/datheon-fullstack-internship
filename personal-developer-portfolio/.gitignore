@@ -1,0 +1,23 @@
+# Operating System & Editor Files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs & Temporary Files
+*.log
+tmp/
+temp/
+
+# Node / Optional Local Tooling
+node_modules/
+npm-debug.log*
+.vercel/
+
+# Environment Variables (Never commit secrets)
+.env
+.env.local
+.env.*.local

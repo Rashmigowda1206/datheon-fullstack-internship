@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Personal developer portfolio of Rashmi Gowda — Pre-final year B.Tech IT (AR/VR) student at Alliance University exploring AI, Agentic AI, Full Stack Development, Data Analytics, and AR/VR."
+  />
+  <meta name="theme-color" content="#060A14" />
+  <meta property="og:title" content="Rashmi Gowda — Developer Portfolio" />
+  <meta
+    property="og:description"
+    content="Exploring AI, Full Stack Development & Emerging Technologies. View verified projects, skills, education, and certifications."
+  />
+  <meta property="og:type" content="website" />
+  <title>Rashmi Gowda — Developer Portfolio</title>
+
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <script>
+    (function () {
+      try {
+        var savedTheme = localStorage.getItem("rg-portfolio-theme");
+        if (savedTheme === "light" || savedTheme === "dark") {
+          document.documentElement.setAttribute("data-theme", savedTheme);
+        }
+      } catch (e) {}
+      document.documentElement.classList.add("js-enabled");
+    })();
+  </script>
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Header & Navigation -->
+  <header class="site-header" id="site-header">
+    <nav class="nav-container" aria-label="Primary navigation">
+      <a href="#home" class="brand" aria-label="Rashmi Gowda Home">
+        <span class="brand-mark" aria-hidden="true">RG</span>
+        <span class="brand-text">
+          <strong>Rashmi Gowda</strong>
+          <span class="brand-sub">Developer Portfolio</span>
+        </span>
+      </a>
+
+      <ul class="nav-links" id="primary-nav-links">
+        <li><a href="#home" class="nav-link active">Home</a></li>
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#skills" class="nav-link">Skills</a></li>
+        <li><a href="#projects" class="nav-link">Projects</a></li>
+        <li><a href="#resume" class="nav-link">Resume</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button
+          type="button"
+          class="icon-btn theme-toggle"
+          id="theme-toggle"
+          aria-label="Switch to light theme"
+          aria-pressed="false"
+          title="Toggle dark / light theme"
+        >
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          class="icon-btn hamburger"
+          id="menu-toggle"
+          aria-label="Open navigation menu"
+          aria-controls="mobile-menu"
+          aria-expanded="false"
+        >
+          <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+          <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-menu" id="mobile-menu" hidden>
+      <ul class="mobile-nav-list">
+        <li><a href="#home" class="mobile-nav-link">Home</a></li>
+        <li><a href="#about" class="mobile-nav-link">About</a></li>
+        <li><a href="#skills" class="mobile-nav-link">Skills</a></li>
+        <li><a href="#projects" class="mobile-nav-link">Projects</a></li>
+        <li><a href="#education" class="mobile-nav-link">Education</a></li>
+        <li><a href="#resume" class="mobile-nav-link">Resume</a></li>
+        <li><a href="#contact" class="mobile-nav-link">Contact</a></li>
+      </ul>
+      <div class="mobile-menu-socials">
+        <a href="https://github.com/Rashmigowda1206" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">GitHub</a>
+        <a href="https://www.linkedin.com/in/rashmi-gowda-38066133b" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">LinkedIn</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+      <div class="hero-backdrop" aria-hidden="true">
+        <canvas id="hero-canvas" class="hero-canvas"></canvas>
+        <div class="hero-grid"></div>
+        <div class="aurora aurora-1"></div>
+        <div class="aurora aurora-2"></div>
+      </div>
+
+      <div class="container hero-layout">
+        <div class="hero-content">
+          <div class="status-pill reveal">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>Pre-final Year &middot; B.Tech IT (AR/VR) &middot; Alliance University</span>
+          </div>
+
+          <h1 class="hero-title reveal">
+            Hi, I'm <span class="text-gradient">Rashmi Gowda.</span>
+          </h1>
+
+          <p class="hero-headline reveal">
+            Exploring AI, Full Stack Development &amp; Emerging Technologies.
+          </p>
+
+          <p class="hero-intro reveal">
+            Information Technology undergraduate specializing in AR/VR at Alliance University, Bengaluru.
+            I build full-stack web applications, data intelligence dashboards, and immersive 3D solutions
+            grounded in curiosity and clean engineering.
+          </p>
+
+          <div class="hero-cta-group reveal">
+            <a href="#projects" class="btn btn-primary">
+              View Projects
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+            <button type="button" class="btn btn-secondary" data-resume-trigger>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              Download Resume
+            </button>
+          </div>
+
+          <div class="hero-socials reveal" aria-label="Social links">
+            <a
+              href="https://github.com/Rashmigowda1206"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-link"
+            >
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2z" />
+              </svg>
+              <span>GitHub</span>
+            </a>
+            <a
+              href="https://www.linkedin.com/in/rashmi-gowda-38066133b"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-link"
+            >
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+              </svg>
+              <span>LinkedIn</span>
+            </a>
+            <a href="mailto:1206rashmigowda@gmail.com" class="social-link">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                <polyline points="22,6 12,13 2,6"></polyline>
+              </svg>
+              <span>Email</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal">
+          <div class="portrait-stage">
+            <div class="portrait-frame">
+              <img
+                src="assets/rashmi-portrait.jpg"
+                alt="Portrait of Rashmi Gowda"
+                class="portrait-img"
+                width="480"
+                height="600"
+                decoding="async"
+                fetchpriority="high"
+                id="hero-portrait"
+              />
+              <div class="portrait-fallback" id="portrait-fallback" hidden aria-hidden="true">RG</div>
+            </div>
+
+            <div class="floating-card floating-top-left glass">
+              <span class="floating-kicker">Academic Track</span>
+              <strong>B.Tech IT &middot; AR/VR</strong>
+            </div>
+
+            <div class="floating-card floating-bottom-right glass">
+              <span class="floating-kicker">Current CGPA</span>
+              <strong>8.6 <span class="muted-inline">/ 10 &middot; Class of 2028</span></strong>
+            </div>
+          </div>
+
+          <div class="focus-ribbon" aria-label="Primary areas of interest">
+            <span>AI &amp; Agentic AI</span>
+            <span>Full Stack</span>
+            <span>Data Analytics</span>
+            <span>AR/VR &amp; Unity</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-index">01</span>
+          <p class="section-eyebrow">About Me</p>
+          <h2 class="section-title">Bridging engineering, intelligence &amp; immersive design.</h2>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-copy glass reveal">
+            <p class="lead-text">
+              I'm Rashmi Gowda, a pre-final year B.Tech student in Information Technology specializing in
+              Augmented and Virtual Reality at Alliance University, Bengaluru (Class of 2028).
+            </p>
+            <p>
+              My project work spans full-stack web engineering, AI-powered decision systems, geospatial
+              analytics dashboards, and 3D computer graphics. I enjoy turning complex operational problems
+              into clear, responsive interfaces backed by clean APIs and structured data.
+            </p>
+            <p>
+              <strong>Career goal:</strong> To contribute as a full-stack and AI-focused software engineer
+              building reliable, human-centered digital products while continuing to explore Agentic AI,
+              data analytics, and spatial computing.
+            </p>
+            <p class="about-extra">
+              Beyond coursework and code, I stay active in event coordination, poster design, videography,
+              editing, college volunteering, and department esports tournaments — experiences that sharpen
+              teamwork, visual storytelling, and execution.
+            </p>
+
+            <div class="about-meta-row">
+              <div>
+                <span class="meta-label">University</span>
+                <span class="meta-value">Alliance University, Bengaluru</span>
+              </div>
+              <div>
+                <span class="meta-label">Degree</span>
+                <span class="meta-value">B.Tech IT (AR/VR) &middot; 2024–2028</span>
+              </div>
+              <div>
+                <span class="meta-label">Spoken Languages</span>
+                <span class="meta-value">English, Hindi, Kannada, Telugu</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="about-side">
+            <div class="verified-stats reveal" aria-label="Academic snapshot">
+              <div class="stat-card glass">
+                <span class="stat-value">8.6</span>
+                <span class="stat-label">Current CGPA</span>
+              </div>
+              <div class="stat-card glass">
+                <span class="stat-value">92.5%</span>
+                <span class="stat-label">12th Grade Score</span>
+              </div>
+              <div class="stat-card glass">
+                <span class="stat-value">94%</span>
+                <span class="stat-label">10th Grade SSLC</span>
+              </div>
+              <div class="stat-card glass">
+                <span class="stat-value">4</span>
+                <span class="stat-label">Certifications</span>
+              </div>
+            </div>
+
+            <div class="interests-panel glass reveal">
+              <h3 class="panel-heading">Areas of Interest</h3>
+              <ul class="interest-grid">
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 2a4 4 0 0 1 4 4v2h1a3 3 0 0 1 3 3v2a3 3 0 0 1-3 3h-1v2a4 4 0 0 1-8 0v-2H7a3 3 0 0 1-3-3v-2a3 3 0 0 1 3-3h1V6a4 4 0 0 1 4-4z"></path></svg>
+                  <span>Artificial Intelligence</span>
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"></path></svg>
+                  <span>Agentic AI</span>
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+                  <span>Full Stack Development</span>
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+                  <span>Data Analytics</span>
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+                  <span>Augmented &amp; Virtual Reality</span>
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"></path></svg>
+                  <span>Emerging Technologies</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="section section-alt">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-index">02</span>
+          <p class="section-eyebrow">Technical Skills</p>
+          <h2 class="section-title">Languages, frameworks &amp; tools I build with.</h2>
+          <p class="section-subtitle">
+            Organized by domain without arbitrary proficiency percentages — focused on tools used across coursework, certifications, and public repositories.
+          </p>
+        </div>
+
+        <div class="skills-grid">
+          <article class="skill-card glass reveal">
+            <div class="skill-card-head">
+              <div class="skill-icon accent-sky" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="16 18 22 12 16 6"></polyline>
+                  <polyline points="8 6 2 12 8 18"></polyline>
+                </svg>
+              </div>
+              <span class="skill-count">6 tools</span>
+            </div>
+            <h3>Programming Languages</h3>
+            <p class="skill-desc">Core languages for algorithms, scripting, desktop systems, and game logic.</p>
+            <ul class="pill-list">
+              <li>Python</li>
+              <li>C</li>
+              <li>C++</li>
+              <li>C#</li>
+              <li>Java</li>
+              <li>JavaScript</li>
+            </ul>
+          </article>
+
+          <article class="skill-card glass reveal">
+            <div class="skill-card-head">
+              <div class="skill-icon accent-indigo" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                  <line x1="8" y1="21" x2="16" y2="21"></line>
+                  <line x1="12" y1="17" x2="12" y2="21"></line>
+                </svg>
+              </div>
+              <span class="skill-count">6 tools</span>
+            </div>
+            <h3>Frontend Development</h3>
+            <p class="skill-desc">Responsive interfaces, semantic markup, interactive dashboards, and accessible styling.</p>
+            <ul class="pill-list">
+              <li>HTML5</li>
+              <li>CSS3</li>
+              <li>JavaScript (ES6+)</li>
+              <li>React</li>
+              <li>TypeScript</li>
+              <li>Tailwind CSS</li>
+            </ul>
+          </article>
+
+          <article class="skill-card glass reveal">
+            <div class="skill-card-head">
+              <div class="skill-icon accent-emerald" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                  <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+                  <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+                </svg>
+              </div>
+              <span class="skill-count">6 tools</span>
+            </div>
+            <h3>Backend Development</h3>
+            <p class="skill-desc">Structured REST APIs, relational databases, and data-backed server workflows.</p>
+            <ul class="pill-list">
+              <li>FastAPI</li>
+              <li>Python APIs</li>
+              <li>REST APIs</li>
+              <li>SQLite</li>
+              <li>PostgreSQL</li>
+              <li>SQLAlchemy</li>
+            </ul>
+          </article>
+
+          <article class="skill-card glass reveal">
+            <div class="skill-card-head">
+              <div class="skill-icon accent-violet" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+                  <path d="M2 17l10 5 10-5"></path>
+                  <path d="M2 12l10 5 10-5"></path>
+                </svg>
+              </div>
+              <span class="skill-count">7 tools</span>
+            </div>
+            <h3>AI &amp; Data</h3>
+            <p class="skill-desc">Machine learning workflows, forecasting, explainability, and business intelligence.</p>
+            <ul class="pill-list">
+              <li>AI &amp; Agentic AI</li>
+              <li>Data Analytics</li>
+              <li>Scikit-learn</li>
+              <li>DuckDB</li>
+              <li>Power BI</li>
+              <li>Jupyter</li>
+              <li>Excel</li>
+            </ul>
+          </article>
+
+          <article class="skill-card glass reveal">
+            <div class="skill-card-head">
+              <div class="skill-icon accent-cyan" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                  <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                  <line x1="12" y1="22.08" x2="12" y2="12"></line>
+                </svg>
+              </div>
+              <span class="skill-count">6 tools</span>
+            </div>
+            <h3>AR/VR &amp; 3D Development</h3>
+            <p class="skill-desc">Spatial experiences, game development foundations, and programmatic 3D inspection.</p>
+            <ul class="pill-list">
+              <li>Unity</li>
+              <li>AR/VR Development</li>
+              <li>XR Foundations</li>
+              <li>Game Dev</li>
+              <li>Blender 3D</li>
+              <li>Computer Graphics</li>
+            </ul>
+          </article>
+
+          <article class="skill-card glass reveal">
+            <div class="skill-card-head">
+              <div class="skill-icon accent-amber" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="4 17 10 11 4 5"></polyline>
+                  <line x1="12" y1="19" x2="20" y2="19"></line>
+                </svg>
+              </div>
+              <span class="skill-count">8 tools</span>
+            </div>
+            <h3>Development Tools &amp; Core CS</h3>
+            <p class="skill-desc">Version control, Linux administration, and foundational computer science principles.</p>
+            <ul class="pill-list">
+              <li>Git</li>
+              <li>GitHub</li>
+              <li>VS Code</li>
+              <li>Linux</li>
+              <li>DSA</li>
+              <li>OOP</li>
+              <li>OS</li>
+              <li>DBMS</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-index">03</span>
+          <p class="section-eyebrow">Featured Projects</p>
+          <h2 class="section-title">Selected work from my GitHub profile.</h2>
+          <p class="section-subtitle">
+            Every project below links directly to its verified public repository on GitHub and working live deployment where available. Team roles are clearly credited.
+          </p>
+        </div>
+
+        <div class="filter-bar reveal" role="tablist" aria-label="Filter projects by category" id="project-filters">
+          <button type="button" class="filter-btn active" role="tab" aria-selected="true" data-filter="All">All</button>
+          <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="AI & Data">AI &amp; Data</button>
+          <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="Full Stack">Full Stack</button>
+          <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="AR/VR & 3D">AR/VR &amp; 3D</button>
+          <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="Systems & Civic">Systems &amp; Civic</button>
+        </div>
+
+        <div class="projects-grid" id="projects-grid" aria-live="polite">
+          <!-- Populated dynamically by js/main.js from js/projects.js -->
+        </div>
+
+        <div class="projects-footer reveal">
+          <button type="button" class="btn btn-secondary" id="toggle-all-projects">
+            Show All 12 Projects
+          </button>
+          <a
+            href="https://github.com/Rashmigowda1206?tab=repositories"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-ghost"
+          >
+            Browse All Repositories on GitHub
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="7" y1="17" x2="17" y2="7"></line>
+              <polyline points="7 7 17 7 17 17"></polyline>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education, Certifications & Activities -->
+    <section id="education" class="section section-alt">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-index">04</span>
+          <p class="section-eyebrow">Education &amp; Credentials</p>
+          <h2 class="section-title">Academic foundation &amp; verified certifications.</h2>
+        </div>
+
+        <div class="edu-cert-layout">
+          <div>
+            <h3 class="subsection-heading reveal">Education Timeline</h3>
+            <ol class="timeline">
+              <li class="timeline-item glass reveal">
+                <span class="timeline-year">2024 – 2028</span>
+                <h4>B.Tech in Information Technology (AR/VR)</h4>
+                <p class="timeline-org">Alliance University &middot; Bengaluru</p>
+                <p class="timeline-desc">
+                  Pre-final year undergraduate specializing in Augmented &amp; Virtual Reality development alongside core computer science fundamentals.
+                </p>
+                <span class="timeline-badge">CGPA: 8.6</span>
+              </li>
+
+              <li class="timeline-item glass reveal">
+                <span class="timeline-year">2022 – 2024</span>
+                <h4>12th Grade — Science (PU)</h4>
+                <p class="timeline-org">St. Francis Sales PU College &middot; Bengaluru</p>
+                <p class="timeline-desc">
+                  Karnataka State Board — focused on science and mathematics.
+                </p>
+                <span class="timeline-badge">92.5% &middot; 2024</span>
+              </li>
+
+              <li class="timeline-item glass reveal">
+                <span class="timeline-year">2020 – 2022</span>
+                <h4>10th Grade — SSLC</h4>
+                <p class="timeline-org">Pragathi Vidya Mandira &middot; Bengaluru, KA</p>
+                <p class="timeline-desc">
+                  Karnataka State Board — strong academic foundation across core subjects.
+                </p>
+                <span class="timeline-badge">94% &middot; 2022</span>
+              </li>
+            </ol>
+          </div>
+
+          <div class="certs-and-activities">
+            <h3 class="subsection-heading reveal">Certifications</h3>
+            <div class="cert-grid">
+              <article class="cert-card glass reveal">
+                <span class="cert-num" aria-hidden="true">01</span>
+                <div>
+                  <h4>Unity Game Development</h4>
+                  <p>Unity Organization</p>
+                </div>
+              </article>
+              <article class="cert-card glass reveal">
+                <span class="cert-num" aria-hidden="true">02</span>
+                <div>
+                  <h4>Data Structure and Algorithm</h4>
+                  <p>NPTEL</p>
+                </div>
+              </article>
+              <article class="cert-card glass reveal">
+                <span class="cert-num" aria-hidden="true">03</span>
+                <div>
+                  <h4>Data Analytics Job Simulation</h4>
+                  <p>Deloitte</p>
+                </div>
+              </article>
+              <article class="cert-card glass reveal">
+                <span class="cert-num" aria-hidden="true">04</span>
+                <div>
+                  <h4>Fundamentals of C</h4>
+                  <p>Coursera</p>
+                </div>
+              </article>
+            </div>
+
+            <h3 class="subsection-heading activities-heading reveal">Campus &amp; Creative Activities</h3>
+            <div class="activity-chips reveal">
+              <span>Event Coordinating</span>
+              <span>Poster Design</span>
+              <span>Videography</span>
+              <span>Video Editing</span>
+              <span>Volunteering</span>
+              <span>Department Esports Representative</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Resume Section -->
+    <section id="resume" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-index">05</span>
+          <p class="section-eyebrow">Resume</p>
+          <h2 class="section-title">Verified profile snapshot &amp; PDF placeholder.</h2>
+        </div>
+
+        <div class="resume-card glass reveal">
+          <div class="resume-main">
+            <div class="placeholder-banner" role="status">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="8" x2="12" y2="12"></line>
+                <line x1="12" y1="16" x2="12.01" y2="16"></line>
+              </svg>
+              <span><strong>Resume PDF Placeholder:</strong> No final resume PDF has been uploaded yet. Rather than generating a fabricated file, this portfolio provides a verified summary preview and a ready slot for your PDF.</span>
+            </div>
+
+            <div class="resume-summary-grid">
+              <div>
+                <span class="meta-label">Candidate</span>
+                <strong>Rashmi Gowda</strong>
+                <p>Pre-final Year &middot; B.Tech IT (AR/VR)</p>
+              </div>
+              <div>
+                <span class="meta-label">Institution</span>
+                <strong>Alliance University</strong>
+                <p>Bengaluru &middot; CGPA 8.6 (2024–2028)</p>
+              </div>
+              <div>
+                <span class="meta-label">Core Focus</span>
+                <strong>AI, Full Stack &amp; AR/VR</strong>
+                <p>Python, C/C++/C#, JS, React, Unity</p>
+              </div>
+              <div>
+                <span class="meta-label">Credentials</span>
+                <strong>4 Verified Certifications</strong>
+                <p>Unity, NPTEL, Deloitte, Coursera</p>
+              </div>
+            </div>
+
+            <div class="resume-actions">
+              <button type="button" class="btn btn-primary" data-resume-trigger>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                  <polyline points="14 2 14 8 20 8"></polyline>
+                  <line x1="16" y1="13" x2="8" y2="13"></line>
+                  <line x1="16" y1="17" x2="8" y2="17"></line>
+                </svg>
+                <span id="resume-cta-label">View Resume Status / Print Summary</span>
+              </button>
+              <a
+                href="https://rashmigowda1206.github.io/Rashmi.github.io/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-secondary"
+              >
+                Visit Previous Portfolio
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="7" y1="17" x2="17" y2="7"></line>
+                  <polyline points="7 7 17 7 17 17"></polyline>
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <aside class="resume-file-slot" aria-label="Resume file status">
+            <div class="file-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <path d="M12 18v-6"></path>
+                <path d="m9 15 3-3 3 3"></path>
+              </svg>
+            </div>
+            <p class="slot-filename" id="resume-slot-filename">assets/Rashmi_Gowda_Resume.pdf</p>
+            <span class="slot-badge" id="resume-slot-badge">Pending Upload</span>
+            <p class="slot-note">
+              Drop your finalized PDF into <code>assets/</code> and set <code>resumePdfUrl</code> inside <code>js/main.js</code> to enable direct downloads.
+            </p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section section-alt">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-index">06</span>
+          <p class="section-eyebrow">Contact</p>
+          <h2 class="section-title">Let's connect and build something meaningful.</h2>
+          <p class="section-subtitle">
+            Open to internship opportunities, collaborations, and conversations around AI, Full Stack Development, Data Analytics, and AR/VR.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-info reveal">
+            <div class="contact-item glass">
+              <div class="contact-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                  <polyline points="22,6 12,13 2,6"></polyline>
+                </svg>
+              </div>
+              <div class="contact-item-body">
+                <span class="meta-label">Email</span>
+                <a href="mailto:1206rashmigowda@gmail.com" class="contact-link-value">1206rashmigowda@gmail.com</a>
+                <p class="contact-source-note">Public contact from Rashmi.github.io (replaceable in <code>index.html</code>).</p>
+              </div>
+              <button type="button" class="copy-btn" data-copy="1206rashmigowda@gmail.com" aria-label="Copy email address">
+                Copy
+              </button>
+            </div>
+
+            <div class="contact-item glass">
+              <div class="contact-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2z" />
+                </svg>
+              </div>
+              <div class="contact-item-body">
+                <span class="meta-label">GitHub</span>
+                <a href="https://github.com/Rashmigowda1206" target="_blank" rel="noopener noreferrer" class="contact-link-value">github.com/Rashmigowda1206</a>
+              </div>
+            </div>
+
+            <div class="contact-item glass">
+              <div class="contact-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+                </svg>
+              </div>
+              <div class="contact-item-body">
+                <span class="meta-label">LinkedIn</span>
+                <a href="https://www.linkedin.com/in/rashmi-gowda-38066133b" target="_blank" rel="noopener noreferrer" class="contact-link-value">in/rashmi-gowda-38066133b</a>
+              </div>
+            </div>
+
+            <div class="contact-item glass">
+              <div class="contact-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                  <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+              </div>
+              <div class="contact-item-body">
+                <span class="meta-label">Location</span>
+                <span class="contact-link-value">Bengaluru, Karnataka, India</span>
+              </div>
+            </div>
+          </div>
+
+          <form class="contact-form glass reveal" id="contact-form" novalidate>
+            <div class="form-row">
+              <div class="form-field">
+                <label for="contact-name">Full Name <span aria-hidden="true">*</span></label>
+                <input
+                  type="text"
+                  id="contact-name"
+                  name="name"
+                  autocomplete="name"
+                  placeholder="Your full name"
+                  required
+                  aria-describedby="error-name"
+                />
+                <span class="field-error" id="error-name" role="alert"></span>
+              </div>
+
+              <div class="form-field">
+                <label for="contact-email">Email Address <span aria-hidden="true">*</span></label>
+                <input
+                  type="email"
+                  id="contact-email"
+                  name="email"
+                  autocomplete="email"
+                  placeholder="you@example.com"
+                  required
+                  aria-describedby="error-email"
+                />
+                <span class="field-error" id="error-email" role="alert"></span>
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="contact-subject">Subject <span aria-hidden="true">*</span></label>
+              <input
+                type="text"
+                id="contact-subject"
+                name="subject"
+                placeholder="Internship opportunity / Project collaboration"
+                required
+                aria-describedby="error-subject"
+              />
+              <span class="field-error" id="error-subject" role="alert"></span>
+            </div>
+
+            <div class="form-field">
+              <label for="contact-message">Message <span aria-hidden="true">*</span></label>
+              <textarea
+                id="contact-message"
+                name="message"
+                rows="5"
+                placeholder="Write a brief note about your inquiry..."
+                required
+                aria-describedby="error-message"
+              ></textarea>
+              <span class="field-error" id="error-message" role="alert"></span>
+            </div>
+
+            <div class="form-footer">
+              <button type="submit" class="btn btn-primary" id="contact-submit">
+                Validate &amp; Draft Email
+              </button>
+              <p class="form-hint">
+                Static site — submitting validates your input and prepares a ready-to-send email draft.
+              </p>
+            </div>
+
+            <div class="form-status" id="form-status" role="status" aria-live="polite" hidden></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-mark" aria-hidden="true">RG</span>
+        <div>
+          <strong>Rashmi Gowda</strong>
+          <p>&copy; <span id="current-year">2026</span> Rashmi Gowda. Built with HTML5, CSS3 &amp; Vanilla JavaScript.</p>
+        </div>
+      </div>
+
+      <nav class="footer-links" aria-label="Footer shortcuts">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#resume">Resume</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="footer-socials">
+        <a href="https://github.com/Rashmigowda1206" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile" class="icon-btn">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2z" />
+          </svg>
+        </a>
+        <a href="https://www.linkedin.com/in/rashmi-gowda-38066133b" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile" class="icon-btn">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+          </svg>
+        </a>
+        <a href="#home" aria-label="Back to top" class="icon-btn" id="back-to-top">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="12" y1="19" x2="12" y2="5"></line>
+            <polyline points="5 12 12 5 19 12"></polyline>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Project Detail Modal -->
+  <div class="modal-backdrop" id="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-project-title" hidden>
+    <div class="modal-panel glass">
+      <button type="button" class="modal-close icon-btn" data-close-modal="project-modal" aria-label="Close project details">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+        </svg>
+      </button>
+
+      <div class="modal-artwork" id="modal-project-artwork" aria-hidden="true"></div>
+
+      <div class="modal-body">
+        <div class="modal-meta-top">
+          <span class="modal-category" id="modal-project-category"></span>
+          <span class="modal-ownership" id="modal-project-ownership"></span>
+        </div>
+        <h3 class="modal-title" id="modal-project-title"></h3>
+        <p class="modal-subtitle" id="modal-project-subtitle"></p>
+        <p class="modal-overview" id="modal-project-overview"></p>
+
+        <h4 class="modal-section-label">Key Features &amp; Verified Details</h4>
+        <ul class="modal-highlights" id="modal-project-highlights"></ul>
+
+        <h4 class="modal-section-label">Technology Stack</h4>
+        <ul class="pill-list" id="modal-project-stack"></ul>
+
+        <div class="modal-actions" id="modal-project-actions"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Resume Placeholder / Printable Summary Modal -->
+  <div class="modal-backdrop" id="resume-modal" role="dialog" aria-modal="true" aria-labelledby="resume-modal-title" hidden>
+    <div class="modal-panel modal-panel-narrow glass">
+      <button type="button" class="modal-close icon-btn" data-close-modal="resume-modal" aria-label="Close resume preview">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+        </svg>
+      </button>
+
+      <div class="modal-body printable-resume">
+        <div class="modal-meta-top">
+          <span class="modal-category">Resume Status</span>
+          <span class="slot-badge">PDF Pending Upload</span>
+        </div>
+
+        <h3 class="modal-title" id="resume-modal-title">Rashmi Gowda</h3>
+        <p class="modal-subtitle">B.Tech Information Technology (AR/VR) &middot; Alliance University, Bengaluru</p>
+
+        <div class="resume-modal-notice">
+          A downloadable PDF file has not been added yet. Below is a verified profile summary compiled strictly from your provided details, GitHub profile, and existing portfolio. To attach your final PDF, place it at <code>assets/Rashmi_Gowda_Resume.pdf</code> and set <code>resumePdfUrl</code> in <code>js/main.js</code>.
+        </div>
+
+        <div class="resume-sheet-block">
+          <h4>Education</h4>
+          <ul>
+            <li><strong>B.Tech IT (AR/VR)</strong> — Alliance University, Bengaluru (2024–2028) &middot; CGPA: 8.6</li>
+            <li><strong>12th Grade — Science</strong> — St. Francis Sales PU College (2022–2024) &middot; 92.5%</li>
+            <li><strong>10th Grade — SSLC</strong> — Pragathi Vidya Mandira (2020–2022) &middot; 94%</li>
+          </ul>
+        </div>
+
+        <div class="resume-sheet-block">
+          <h4>Technical Skills</h4>
+          <p>Python, C, C++, C#, Java, JavaScript, HTML5, CSS3, React, TypeScript, Tailwind CSS, FastAPI, SQLite, PostgreSQL, Unity, AR/VR Development, Blender 3D, Git, GitHub, Linux, Power BI, Jupyter, Excel.</p>
+        </div>
+
+        <div class="resume-sheet-block">
+          <h4>Certifications</h4>
+          <ul>
+            <li>Unity Game Development — Unity Organization</li>
+            <li>Data Structure and Algorithm — NPTEL</li>
+            <li>Data Analytics Job Simulation — Deloitte</li>
+            <li>Fundamentals of C — Coursera</li>
+          </ul>
+        </div>
+
+        <div class="resume-sheet-block">
+          <h4>Links</h4>
+          <p>
+            GitHub: <a href="https://github.com/Rashmigowda1206" target="_blank" rel="noopener noreferrer">github.com/Rashmigowda1206</a><br />
+            LinkedIn: <a href="https://www.linkedin.com/in/rashmi-gowda-38066133b" target="_blank" rel="noopener noreferrer">linkedin.com/in/rashmi-gowda-38066133b</a><br />
+            Email: <a href="mailto:1206rashmigowda@gmail.com">1206rashmigowda@gmail.com</a>
+          </p>
+        </div>
+
+        <div class="modal-actions no-print">
+          <button type="button" class="btn btn-primary" id="print-resume-btn">
+            Print / Save Summary as PDF
+          </button>
+          <button type="button" class="btn btn-secondary" data-close-modal="resume-modal">
+            Close
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/projects.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
