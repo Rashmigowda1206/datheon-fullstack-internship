@@ -1,0 +1,27 @@
+{
+  "name": "appointment-booking-system",
+  "version": "1.0.0",
+  "description": "DATHEON Full-Stack Internship Week 2 — Appointment Booking System with Express, SQLite, atomic double-booking protection, and modern SaaS frontend.",
+  "main": "backend/server.js",
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "scripts": {
+    "start": "node backend/server.js",
+    "dev": "node --watch backend/server.js",
+    "test": "node --test tests/api.test.js"
+  },
+  "keywords": [
+    "appointment-booking",
+    "express",
+    "sqlite",
+    "rest-api",
+    "concurrency"
+  ],
+  "author": "Rashmi Gowda",
+  "license": "MIT",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^5.1.0"
+  }
+}

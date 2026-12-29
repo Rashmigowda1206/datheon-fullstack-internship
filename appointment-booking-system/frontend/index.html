@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="SlotLock — Modern Appointment Booking System powered by Node.js, Express, and SQLite with atomic double-booking protection." />
+  <title>SlotLock — Appointment Booking System</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Header -->
+  <header class="site-header">
+    <nav class="container nav-bar" aria-label="Primary navigation">
+      <a href="#home" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="18" rx="3"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+            <path d="m9 16 2 2 4-4"></path>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>SlotLock</strong>
+          <span>Appointment Scheduling</span>
+        </span>
+      </a>
+
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#book">Book Slot</a></li>
+        <li><a href="#how-it-works">How It Works</a></li>
+        <li><a href="#manage">Manage Bookings</a></li>
+      </ul>
+
+      <div class="nav-right">
+        <div class="api-badge" id="api-status-badge" aria-live="polite" title="Backend API & SQLite connection status">
+          <span class="api-dot" aria-hidden="true"></span>
+          <span id="api-status-text">Checking API…</span>
+        </div>
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <div class="mobile-nav" id="mobile-nav" hidden>
+      <a href="#book">Book Slot</a>
+      <a href="#how-it-works">How It Works</a>
+      <a href="#manage">Manage Bookings</a>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero -->
+    <section id="home" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">REST API &middot; SQLite Atomic Locking</span>
+          <h1>Schedule appointments with zero double-bookings.</h1>
+          <p class="hero-subtitle">
+            Browse live availability, reserve a dedicated 60-minute slot, receive an instant booking reference, and cancel anytime. Every reservation is enforced atomically inside SQLite — even when two requests arrive at the exact same millisecond.
+          </p>
+          <div class="hero-actions">
+            <a href="#book" class="btn btn-primary">Book an Appointment</a>
+            <a href="#manage" class="btn btn-secondary">Manage or Cancel</a>
+          </div>
+        </div>
+
+        <aside class="hero-info-card" aria-label="Appointment schedule information">
+          <h2 class="info-card-title">Schedule &amp; Policy</h2>
+          <div class="info-item">
+            <span class="info-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+            </span>
+            <div>
+              <strong>Opening Hours</strong>
+              <p id="policy-hours">Mon–Sat, 09:00–17:00 (Lunch break 13:00–14:00)</p>
+            </div>
+          </div>
+          <div class="info-item">
+            <span class="info-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+            </span>
+            <div>
+              <strong>Closed Days</strong>
+              <p>Sundays &amp; past time slots are automatically blocked.</p>
+            </div>
+          </div>
+          <div class="info-item">
+            <span class="info-icon info-icon-emerald" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="m9 12 2 2 4-4"></path></svg>
+            </span>
+            <div>
+              <strong>Concurrency Protection</strong>
+              <p><code>UNIQUE(appointment_date, appointment_time)</code> + <code>BEGIN IMMEDIATE</code> transaction.</p>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Booking Workbench -->
+    <section id="book" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-label">Step-by-Step Scheduler</span>
+            <h2>Book Your Appointment</h2>
+          </div>
+          <p class="section-sub">Select a date on the calendar, pick an open time slot, and confirm your details.</p>
+        </div>
+
+        <div class="workbench" id="booking-workbench">
+          <!-- Column 1: Calendar -->
+          <div class="panel calendar-panel">
+            <div class="panel-head">
+              <span class="step-badge">1</span>
+              <h3>Select a Date</h3>
+            </div>
+
+            <div class="calendar-header">
+              <button type="button" class="cal-nav-btn" id="cal-prev" aria-label="Previous month">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+              </button>
+              <strong id="cal-month-label" aria-live="polite">Month Year</strong>
+              <button type="button" class="cal-nav-btn" id="cal-next" aria-label="Next month">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+              </button>
+            </div>
+
+            <div class="cal-weekdays" aria-hidden="true">
+              <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+            </div>
+
+            <div class="cal-grid" id="cal-grid" role="grid" aria-label="Appointment calendar"></div>
+
+            <div class="cal-legend" aria-hidden="true">
+              <span><i class="dot-selected"></i>Selected</span>
+              <span><i class="dot-today"></i>Today</span>
+              <span><i class="dot-closed"></i>Closed / Past</span>
+            </div>
+          </div>
+
+          <!-- Column 2: Time Slots -->
+          <div class="panel slots-panel">
+            <div class="panel-head">
+              <span class="step-badge">2</span>
+              <h3>Choose a Time</h3>
+            </div>
+
+            <div class="selected-date-banner">
+              <strong id="selected-date-display">Choose a date</strong>
+              <span id="availability-summary" class="summary-pill">Loading…</span>
+            </div>
+
+            <div id="slots-container" class="slots-container" aria-live="polite">
+              <!-- Populated by JS -->
+            </div>
+
+            <div class="slot-legend" aria-hidden="true">
+              <span><i class="swatch-open"></i>Available</span>
+              <span><i class="swatch-booked"></i>Booked</span>
+              <span><i class="swatch-past"></i>Past</span>
+            </div>
+          </div>
+
+          <!-- Column 3: Booking Form / Confirmation -->
+          <div class="panel form-panel">
+            <div class="panel-head">
+              <span class="step-badge">3</span>
+              <h3 id="form-panel-title">Your Details</h3>
+            </div>
+
+            <!-- Booking Form View -->
+            <form id="booking-form" novalidate>
+              <div class="selection-recap" id="selection-recap">
+                <div>
+                  <span class="recap-label">Date</span>
+                  <strong id="recap-date">—</strong>
+                </div>
+                <div>
+                  <span class="recap-label">Time</span>
+                  <strong id="recap-time">Select a slot</strong>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="customer-name">Full Name <span aria-hidden="true">*</span></label>
+                <input type="text" id="customer-name" name="customer_name" placeholder="e.g., Asha Rao" autocomplete="name" required aria-describedby="err-name" />
+                <span class="field-error" id="err-name" role="alert"></span>
+              </div>
+
+              <div class="field">
+                <label for="customer-email">Email Address <span aria-hidden="true">*</span></label>
+                <input type="email" id="customer-email" name="email" placeholder="asha@example.com" autocomplete="email" required aria-describedby="err-email" />
+                <span class="field-error" id="err-email" role="alert"></span>
+              </div>
+
+              <div class="field">
+                <label for="customer-phone">Phone Number <span aria-hidden="true">*</span></label>
+                <input type="tel" id="customer-phone" name="phone" placeholder="+91 98765 43210" autocomplete="tel" required aria-describedby="err-phone" />
+                <span class="field-error" id="err-phone" role="alert"></span>
+              </div>
+
+              <div class="field">
+                <div class="label-row">
+                  <label for="customer-desc">Notes / Purpose <span class="optional">(optional)</span></label>
+                  <span class="char-count" id="desc-count">0 / 500</span>
+                </div>
+                <textarea id="customer-desc" name="description" rows="3" maxlength="500" placeholder="Briefly describe the reason for your appointment…" aria-describedby="err-desc"></textarea>
+                <span class="field-error" id="err-desc" role="alert"></span>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-block" id="submit-booking-btn">
+                <span class="btn-spinner" id="submit-spinner" hidden aria-hidden="true"></span>
+                <span id="submit-btn-text">Confirm Appointment</span>
+              </button>
+
+              <p class="form-note">
+                Availability is re-verified inside SQLite when you submit to prevent conflicts.
+              </p>
+            </form>
+
+            <!-- Confirmation View -->
+            <div id="confirmation-view" class="confirmation-view" hidden>
+              <div class="confirm-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              </div>
+              <h4>Appointment Confirmed!</h4>
+              <p class="confirm-sub">Save your booking reference below if you need to reschedule or cancel.</p>
+
+              <div class="ref-box">
+                <span class="ref-label">Booking Reference</span>
+                <div class="ref-value-row">
+                  <strong id="confirm-ref">APT-0001</strong>
+                  <button type="button" class="copy-ref-btn" id="copy-ref-btn">Copy</button>
+                </div>
+              </div>
+
+              <dl class="confirm-details">
+                <div><dt>Name</dt><dd id="confirm-name">—</dd></div>
+                <div><dt>Date</dt><dd id="confirm-date">—</dd></div>
+                <div><dt>Time</dt><dd id="confirm-time">—</dd></div>
+                <div><dt>Email</dt><dd id="confirm-email">—</dd></div>
+                <div><dt>Phone</dt><dd id="confirm-phone">—</dd></div>
+                <div id="confirm-desc-row"><dt>Notes</dt><dd id="confirm-desc">—</dd></div>
+              </dl>
+
+              <div class="confirm-actions">
+                <button type="button" class="btn btn-primary btn-block" id="book-another-btn">Book Another Slot</button>
+                <button type="button" class="btn btn-danger-ghost btn-block" id="cancel-confirmed-btn">Cancel This Booking</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section id="how-it-works" class="section section-muted">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-label">Booking Process</span>
+            <h2>How SlotLock prevents double-bookings</h2>
+          </div>
+          <p class="section-sub">Availability checks on the frontend improve UX, while SQLite guarantees integrity under concurrency.</p>
+        </div>
+
+        <div class="steps-grid">
+          <article class="step-card">
+            <span class="step-num">01</span>
+            <h3>Check Live Availability</h3>
+            <p>Selecting any open date queries <code>GET /api/availability</code> and marks booked, past, and Sunday slots clearly in real time.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-num">02</span>
+            <h3>Validate &amp; Lock Atomically</h3>
+            <p><code>POST /api/bookings</code> validates every field on the server, rejects past/off-hours slots, and runs an atomic SQLite <code>BEGIN IMMEDIATE</code> insert.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-num">03</span>
+            <h3>Enforce Uniqueness &amp; Release</h3>
+            <p>A <code>UNIQUE(appointment_date, appointment_time)</code> constraint returns <code>409 Conflict</code> to duplicate requests. Cancelling frees the slot immediately.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Manage & Cancel Bookings -->
+    <section id="manage" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-label">Manage Reservations</span>
+            <h2>Cancel or review scheduled bookings</h2>
+          </div>
+          <p class="section-sub">Cancel directly using a booking reference (such as <code>APT-0001</code>) or select a booking from the live schedule below.</p>
+        </div>
+
+        <div class="manage-toolbar">
+          <form id="cancel-ref-form" class="ref-cancel-form" novalidate>
+            <label for="cancel-ref-input" class="sr-only">Booking reference to cancel</label>
+            <input type="text" id="cancel-ref-input" placeholder="Enter reference (e.g., APT-0001 or 1)" autocomplete="off" />
+            <button type="submit" class="btn btn-danger">Cancel Booking</button>
+          </form>
+
+          <div class="filter-controls">
+            <label for="filter-date" class="sr-only">Filter bookings by date</label>
+            <input type="date" id="filter-date" title="Filter bookings by date" />
+            <button type="button" class="btn btn-secondary btn-sm" id="clear-filter-btn" hidden>Clear</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="refresh-bookings-btn">Refresh</button>
+          </div>
+        </div>
+
+        <div id="bookings-list-wrapper" class="bookings-card">
+          <div class="bookings-table-wrap">
+            <table class="bookings-table" id="bookings-table">
+              <thead>
+                <tr>
+                  <th>Reference</th>
+                  <th>Customer</th>
+                  <th>Date &amp; Time</th>
+                  <th>Contact</th>
+                  <th>Notes</th>
+                  <th class="col-action">Action</th>
+                </tr>
+              </thead>
+              <tbody id="bookings-tbody">
+                <!-- Populated by JS -->
+              </tbody>
+            </table>
+          </div>
+          <div id="bookings-empty" class="empty-state" hidden>
+            <div class="empty-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="18" rx="3"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+            </div>
+            <h4>No appointments scheduled</h4>
+            <p>Booked appointments will appear here immediately. Reserve your first slot above.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>SlotLock &middot; Appointment Booking System</strong>
+        <p>DATHEON Full-Stack Internship — Week 2 (Task 6). Built with Node.js, Express, SQLite &amp; Vanilla JS.</p>
+      </div>
+      <div class="footer-endpoints">
+        <code>GET /api/health</code>
+        <code>GET /api/availability</code>
+        <code>POST /api/bookings</code>
+        <code>DELETE /api/bookings/:id</code>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Cancel Confirmation Modal -->
+  <div class="modal-backdrop" id="cancel-modal" role="dialog" aria-modal="true" aria-labelledby="cancel-modal-title" hidden>
+    <div class="modal-card">
+      <h3 id="cancel-modal-title">Cancel this appointment?</h3>
+      <p id="cancel-modal-text">This action will permanently remove the booking and immediately free the time slot for others.</p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" id="cancel-modal-dismiss">Keep Booking</button>
+        <button type="button" class="btn btn-danger" id="cancel-modal-confirm">Yes, Cancel Booking</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notifications -->
+  <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
